@@ -1,0 +1,74 @@
+# =====================================================================
+# GVCF → VCF pipeline — 配置文件
+# 路径说明：绝对路径直接使用；相对路径相对于 project.base_dir 解析。
+# =====================================================================
+
+
+project:
+  base_dir: "/mnt/f/onedrive/文档（科研）/脚本/Download/1-fasta-nucmer/2-nucmer运行/0-优化版"   # 项目根目录
+
+# --------------------------------------------------------------------- #
+# input：输入 GVCF 路径列表文件（每行一个绝对路径）                      #
+# --------------------------------------------------------------------- #
+input:
+  gvcf_list: "/mnt/f/onedrive/文档（科研）/脚本/Download/1-fasta-nucmer/2-nucmer运行/0-优化版/conf/2-list.path.txt"   # 输入 GVCF 路径列表
+
+# --------------------------------------------------------------------- #
+# paths：参考文件与目录（相对路径相对于 base_dir）                        #
+# --------------------------------------------------------------------- #
+paths:
+  log_dir:         "log/gvcf"                                   # 日志 / 断点续跑目录
+  reference_fasta: "data/5-chrY-GRCH37/GRCh37_chrY.fna"        # 参考基因组 FASTA（需有 .fai 索引）
+
+# --------------------------------------------------------------------- #
+# scripts：Python 脚本路径（相对 base_dir）                              #
+# --------------------------------------------------------------------- #
+scripts:
+  gvcf_to_vcf: "pipe/script/4_gvcf_to_vcf.py"   # Step 1：GVCF → 每样本 VCF
+
+# --------------------------------------------------------------------- #
+# output：结果输出（相对 base_dir）                                       #
+# --------------------------------------------------------------------- #
+output:
+  base:    "output/chrY"   #! 输出根目录（相对 base_dir）；放在固态硬盘中避免IO瓶颈
+  vcf:     "VCF_files"     # 每样本 VCF.gz 输出子目录
+  archive: "Archive"       # 合并后 VCF 子目录
+
+# --------------------------------------------------------------------- #
+# tools：工具路径（绝对路径）                                             #
+# --------------------------------------------------------------------- #
+tools:
+  python_bin:  "/home/luolintao/miniconda3/envs/BigLin/bin/python3"
+  bgzip:       "/home/luolintao/miniconda3/envs/BigLin/bin/bgzip"
+  tabix:       "/home/luolintao/miniconda3/envs/BigLin/bin/tabix"
+  bcftools:    "/home/luolintao/miniconda3/envs/BigLin/bin/bcftools"
+  parallel:    "/home/luolintao/miniconda3/envs/BigLin/bin/parallel"
+  cxx_bin:     "g++"           # Step 5 过滤器的编译器（过滤器随流程自编译）
+  run_filter:  "src/5-1-run_filter.sh"   # Step 5 N 值过滤（项目内，相对 base_dir）
+
+# --------------------------------------------------------------------- #
+# steps：手动开关（true/false），控制哪些步骤参与本次运行                 #
+# --------------------------------------------------------------------- #
+steps:
+  step1: true    # GVCF → 每样本精简 VCF
+  step3: true    # 批量 VCF 合并（bcftools）
+  step5: true    # N 值过滤（C++ 多线程）
+
+# --------------------------------------------------------------------- #
+# runtime：并行数、批次大小等运行参数                                     #
+# --------------------------------------------------------------------- #
+runtime:
+  jobs_convert:         16      # Step 1 GVCF → VCF 并行数
+  batch_size:          500      # Step 3 每批合并 VCF 数量
+  threads_bcftools:     32      # bcftools 线程数
+  parallel_merge:       16      # Step 3 批次合并并行数
+  threads_filter:        8      # Step 5 N 值过滤线程数
+  dpr_threshold:      0.15      # Step 1 het.pl 风格 AD 比值阈值（ref/alt > 阈值则过滤）
+  keep_intermediate_vcf: true   # Step 3 合并后是否保留 partial_*.vcf.gz
+  merge_mode:         "all"     # Step 3 bcftools merge -m；all=同一 POS 合成一行，避免 N 与 indel 拆行
+  missing_to_ref:      true     # Step 3 是否加 --missing-to-ref；本流程跳过有覆盖的参考位点，必须为 true
+
+  # Step 5 位点语义：单样本 VCF 是 all-sites 的稀疏编码——缺失显式写 ALT=N，
+  # 未写出的位点表示有覆盖且等于参考，由 --missing-to-ref 补成 0/0。
+  absent_sites:      "ref"      # 头部声明未出现位点的含义：ref=全样本 0/0 / unknown / none=不声明
+  drop_all_missing:  false      # 是否丢弃全样本均缺失的位点；false 保留，位点集合更稳定

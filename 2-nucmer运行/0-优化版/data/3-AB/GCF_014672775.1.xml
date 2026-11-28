@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE BioSampleSet>
+<BioSampleSet>
+  <BioSample access="public" publication_date="2020-08-03T00:00:00.000" last_update="2020-08-03T06:32:01.677" submission_date="2020-07-11T06:56:03.750" id="15507625" accession="SAMN15507625">
+    <Ids>
+      <Id db="BioSample" is_primary="1">SAMN15507625</Id>
+      <Id db_label="Sample name">ATCC17978-BlokeschLab</Id>
+      <Id db="SRA">SRS6987323</Id>
+    </Ids>
+    <Description>
+      <Title>Sample of Acinetobacter baumannii ATCC17978-BlokeschLab</Title>
+      <Organism taxonomy_id="470" taxonomy_name="Acinetobacter baumannii">
+        <OrganismName>Acinetobacter baumannii</OrganismName>
+      </Organism>
+    </Description>
+    <Owner>
+      <Name>EPFL</Name>
+      <Contacts>
+        <Contact>
+          <Name>
+            <First>Melanie</First>
+            <Last>Blokesch</Last>
+          </Name>
+        </Contact>
+      </Contacts>
+    </Owner>
+    <Models>
+      <Model>Pathogen.cl</Model>
+    </Models>
+    <Package display_name="Pathogen: clinical or host-associated; version 1.0">Pathogen.cl.1.0</Package>
+    <Attributes>
+      <Attribute attribute_name="strain" harmonized_name="strain" display_name="strain">ATCC 17978</Attribute>
+      <Attribute attribute_name="culture_collection" harmonized_name="culture_collection" display_name="culture collection">ATCC:17978</Attribute>
+      <Attribute attribute_name="collected_by" harmonized_name="collected_by" display_name="collected by">unknown</Attribute>
+      <Attribute attribute_name="collection_date" harmonized_name="collection_date" display_name="collection date">unknown</Attribute>
+      <Attribute attribute_name="geo_loc_name" harmonized_name="geo_loc_name" display_name="geographic location">unknown</Attribute>
+      <Attribute attribute_name="host" harmonized_name="host" display_name="host">unknown</Attribute>
+      <Attribute attribute_name="host_disease" harmonized_name="host_disease" display_name="host disease">unknown</Attribute>
+      <Attribute attribute_name="isolation_source" harmonized_name="isolation_source" display_name="isolation source">unknown</Attribute>
+      <Attribute attribute_name="lat_lon" harmonized_name="lat_lon" display_name="latitude and longitude">unknown</Attribute>
+      <Attribute attribute_name="Sequenced sample of strain">laboratory stock Blokesch lab (MB#5143)</Attribute>
+      <Attribute attribute_name="Reference">Piechaud D, Piechaud M, Second L. Etude de 26 souches de Moraxella lwoffi. Ann. Inst. Pasteur 80:97-99, 1951.</Attribute>
+      <Attribute attribute_name="Reference">Baumann P, Doudoroff M, Stanier RY. A study of the Moraxella group. II. Oxidative-negative species (genus Acinetobacter). J. Bacteriol. 95:1520-1541, 1968. PubMed: 5650064</Attribute>
+    </Attributes>
+    <Links>
+      <Link type="entrez" target="bioproject" label="PRJNA645521">645521</Link>
+    </Links>
+    <Status status="live" when="2020-08-03T06:32:01.677"/>
+  </BioSample>
+</BioSampleSet>
