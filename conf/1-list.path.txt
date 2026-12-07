@@ -1,0 +1,12 @@
+/home/luolintao/C2-Github-Rep/1-fasta-nucmer/input/mtDNA/ID_29.fasta
+/home/luolintao/C2-Github-Rep/1-fasta-nucmer/input/mtDNA/ID_30.fasta
+/home/luolintao/C2-Github-Rep/1-fasta-nucmer/input/mtDNA/ID_31.fasta
+/home/luolintao/C2-Github-Rep/1-fasta-nucmer/input/mtDNA/ID_32.fasta
+/home/luolintao/C2-Github-Rep/1-fasta-nucmer/input/mtDNA/ID_33.fasta
+/home/luolintao/C2-Github-Rep/1-fasta-nucmer/input/mtDNA/ID_34.fasta
+/home/luolintao/C2-Github-Rep/1-fasta-nucmer/input/mtDNA/ID_35.fasta
+/home/luolintao/C2-Github-Rep/1-fasta-nucmer/input/mtDNA/ID_36.fasta
+/home/luolintao/C2-Github-Rep/1-fasta-nucmer/input/mtDNA/ID_37.fasta
+/home/luolintao/C2-Github-Rep/1-fasta-nucmer/input/mtDNA/ID_38.fasta
+/home/luolintao/C2-Github-Rep/1-fasta-nucmer/input/mtDNA/ID_39.fasta
+/home/luolintao/C2-Github-Rep/1-fasta-nucmer/input/mtDNA/ID_40.fasta

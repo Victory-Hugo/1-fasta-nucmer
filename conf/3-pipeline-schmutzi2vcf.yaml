@@ -1,0 +1,38 @@
+# schmutzi2vcf 配置：bash pipe/3-pipeline-schmutzi2vcf.sh conf/3-pipeline-schmutzi2vcf.yaml
+# 相对路径相对于 project.base_dir；未设置 base_dir 时为本文件所在目录的上一级。
+# 命令行参数优先于本文件。
+
+project:
+  base_dir: ""                                  # 留空 = conf/ 的上一级
+  bin: "bin/schmutzi2vcf"                       # 可执行文件（相对 base_dir 或绝对路径）
+
+input:
+  log_list: "input/schmutzi"                    # endo.log 所在目录（自动读取 .endo.log/.log(.gz)，样本名 = 文件名去掉 .endo.log）；
+                                                # 或列表文件：每行一个路径，"样本名<TAB>路径" 或 "路径<TAB>样本名"
+
+reference:
+  fasta: "data/1-mtDNA/chrM.fasta"              # schmutzi 使用的参考（单条序列）；日志 refBase 逐位核对
+
+output:
+  file: "output/schmutzi.vcf.gz"                # .vcf / .vcf.gz / .bcf；"-" = 标准输出
+  type: ""                                      # v | z | b；留空按扩展名
+  mode: "all-sites"                             # all-sites | snp-all-sites | variants-only | informative-sites
+  ploidy: 1                                     # 1 → 0 / 1 / .；2 → 0/0 / 1/1 / ./.（与旧版二倍体写法的 VCF 兼容）
+  index: true                                   # vcf.gz -> TBI，bcf -> CSI
+  log_dir: "output/logs-schmutzi"               # sample_status.tsv / success.log / fail.log / no_alignment.log
+  cache_dir: ""                                 # 留空 = <output>.f2v_cache（--resume 使用）
+
+schmutzi:
+  min_qual: 0                                   # qual 列下限（含）；qual 为 nan 的位点总是缺失
+  min_cov: 1                                    # cov 列下限（含）；cov=0 即 schmutzi fasta 中的 N
+  mask_region: ""                               # 置为缺失的区间（1-based），如 "303-315,16180-16195"（poly-C 高变区）
+  insertion_policy: "skip"                      # 同一位点多条插入候选：skip 不判定 | best 取 qual 最高 | concat 拼接
+
+runtime:
+  threads: 8
+  max_memory: "4G"
+  resume: true
+  force: false
+  allow_failed: false
+  progress: true
+  verbose: 2

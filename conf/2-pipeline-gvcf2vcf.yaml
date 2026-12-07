@@ -1,0 +1,40 @@
+# gvcf2vcf 配置：bash pipe/2-pipeline-gvcf2vcf.sh conf/2-pipeline-gvcf2vcf.yaml
+# 相对路径相对于 project.base_dir；未设置 base_dir 时为本文件所在目录的上一级。
+# 命令行参数优先于本文件。
+
+project:
+  base_dir: ""                                  # 留空 = conf/ 的上一级
+  bin: "bin/VCF转换"                           # 可执行文件（相对 base_dir 或绝对路径）
+
+input:
+  gvcf_list: "input/chrY"                       # gVCF 所在目录（自动读取 .g.vcf/.gvcf/.vcf(.gz)）；
+                                                # 或列表文件：每行一个路径，或 "样本名<TAB>路径"
+                                                # 样本名默认取 gVCF 头部 #CHROM 行的样本列
+
+reference:
+  fasta: "data/5-chrY-GRCH37/GRCh37_chrY.fna"   # 参考基因组；gVCF 染色体名可带或不带 chr 前缀
+
+output:
+  file: "output/chrY.vcf.gz"                    # .vcf / .vcf.gz / .bcf；"-" = 标准输出
+  type: ""                                      # v | z | b；留空按扩展名
+  mode: "informative-sites"                     # all-sites | snp-all-sites | variants-only | informative-sites
+                                                # informative-sites：只写至少一个样本非参考或缺失的位点，
+                                                # 省略的位点 = 全部样本判定为参考（头部 ##absentSites 声明）
+  index: true                                   # vcf.gz -> TBI，bcf -> CSI
+  log_dir: "output/logs-chrY"                   # sample_status.tsv / success.log / fail.log / no_alignment.log
+  cache_dir: ""                                 # 留空 = <output>.f2v_cache（--resume 使用）
+
+gvcf:
+  min_dp: 1                                     # 参考块 MIN_DP（无则 DP）下限；低于则该块缺失
+  min_variant_dp: 2                             # 变异记录 DP 下限
+  max_ref_alt_ratio: 0.15                       # AD 中 ref/alt 上限；超出视为不可靠判定（缺失）
+  min_gq: 0                                     # GQ 下限
+
+runtime:
+  threads: 16
+  max_memory: "8G"
+  resume: true
+  force: false
+  allow_failed: false
+  progress: true
+  verbose: 2

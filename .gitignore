@@ -1,15 +1,6 @@
-
-2-nucmer运行/0-优化版/log
-
-2-nucmer运行/0-优化版/output
-
-2-nucmer运行/0-优化版/input/
-
-2-nucmer运行/0-优化版/data/5-chrY-GRCH37/GRCh37_chrY.csv
-
-4-schmutzi-log2vcf/output
-
-# 编译产物（源码 src/5-1-filter_n_alts.cpp 入库，二进制不入库）
-2-nucmer运行/0-优化版/src/5-1-filter_n_alts
-__pycache__/
-*.pyc
+fasta2vcf/build*/
+fasta2vcf/tests/work/
+logs/
+output/
+*.f2v_cache/
+*.f2v.done
